@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>MyCarting</title>
+<meta name="description" content="MyCarting 手机卡丁车，支持自由练习、正反向计时和八人联机。">
+<meta name="theme-color" content="#0c1418">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="MyCarting">
+<link rel="canonical" href="https://youknowwoshinailong-dot.github.io/MyCarting/">
+<link rel="icon" href="/p1/mobile/pwa/mc-192.png">
+<link rel="apple-touch-icon" href="/p1/mobile/pwa/mc-180.png">
+<link rel="manifest" href="./manifest.webmanifest">
+<style>
+html,body{margin:0;position:fixed;inset:0;overflow:hidden;background:#0c1418;overscroll-behavior:none}
+body{inset:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
+iframe{display:block;width:100%;height:100%;border:0}
+</style>
+</head>
+<body>
+<iframe title="MyCarting" src="/p1/mobile/" allow="accelerometer; gyroscope; fullscreen; autoplay"></iframe>
+<script>
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body>
+</html>
