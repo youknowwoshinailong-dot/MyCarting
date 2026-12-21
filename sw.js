@@ -1,6 +1,6 @@
 // Only the branded entry is cached here. The game manages its own files and circuits.
 const base = self.registration.scope;
-const name = 'mycarting-entry-v10';
+const name = 'mycarting-entry-v11';
 const files = ['index.html', 'manifest.webmanifest', 'mobile/index.html'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(name).then(cache => cache.addAll(files)).then(() => self.skipWaiting()));
@@ -20,7 +20,7 @@ self.addEventListener('fetch', event => {
   event.respondWith(fetch(event.request).catch(async () => {
     // Only these static shell files are independent of the transport encoding.
     const canonical = new URL(file, base).href;
-    for (const cacheName of [name, 'mycarting-entry-v9', 'mycarting-entry-v8', 'mycarting-entry-v7', 'mycarting-entry-v6', 'mycarting-entry-v5', 'mycarting-entry-v4', 'mycarting-entry-v3', 'mycarting-entry-v2', 'mycarting-entry-v1']) {
+    for (const cacheName of [name, 'mycarting-entry-v10', 'mycarting-entry-v9', 'mycarting-entry-v8', 'mycarting-entry-v7', 'mycarting-entry-v6', 'mycarting-entry-v5', 'mycarting-entry-v4', 'mycarting-entry-v3', 'mycarting-entry-v2', 'mycarting-entry-v1']) {
       const hit = await caches.match(canonical, {cacheName, ignoreVary: true}).catch(() => null);
       if (hit && hit.ok) return hit;
     }
