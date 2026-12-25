@@ -1,187 +1,29 @@
 <!doctype html>
 <html lang="zh-CN">
-<head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>MyCarting</title>
-<meta name="description" content="MyCarting 手机卡丁车，支持自由练习、正反向计时和八人联机。">
-<meta name="theme-color" content="#0c1418">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="MyCarting">
-<link rel="canonical" href="https://youknowwoshinailong-dot.github.io/MyCarting/">
-<link rel="icon" href="/p1/mobile/pwa/mc-192.png">
-<link rel="apple-touch-icon" href="/p1/mobile/pwa/mc-180.png">
-<link rel="manifest" href="./manifest.webmanifest">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<title>MyCarting · 新网址</title>
+<link rel="canonical" href="https://43.139.142.172/">
 <style>
-html,body{margin:0;position:fixed;inset:0;overflow:hidden;background:#0c1418;overscroll-behavior:none}
-body{inset:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
-iframe{display:block;width:100%;height:100%;border:0}
-#getApp,#access{font:15px/1.55 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;color:#f4f7f8}
-#getApp{position:fixed;top:calc(env(safe-area-inset-top,0px) + 12px);right:calc(env(safe-area-inset-right,0px) + 12px);padding:10px 14px;background:#112028;color:#d0ff40;border:1px solid #a4be56;border-radius:8px;cursor:pointer}
-#access{box-sizing:border-box;width:min(530px,calc(100% - 24px - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px)));max-width:none;max-height:calc(100% - 24px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));padding:0;background:#101a21;border:1px solid #3a494f;border-radius:18px;box-shadow:0 22px 70px #0008;overflow:auto;overscroll-behavior:contain;touch-action:pan-y}
-#access::backdrop{background:rgba(2,8,12,.76)}
-#access:not([open]){display:none}
-#access header,#access nav,#access .links,#access a{display:flex;align-items:center;gap:8px}
-#access header{justify-content:space-between;position:sticky;top:0;z-index:1;background:#101a21;border-bottom:1px solid #ffffff1c;padding:14px 20px}
-#access h2{font-size:19px;line-height:1.2;margin:0;display:flex;align-items:center;gap:10px}
-#access h2 svg{width:46px;height:24px}
-#access button{font:inherit;font-size:14px;font-weight:650;border:0;background:none;color:#c9d4db;cursor:pointer;border-radius:8px;min-height:42px}
-#access :focus-visible{outline:2px solid #faffbe;outline-offset:2px}
-#access #back{padding:0 11px;background:#26333c;color:#fff}
-#access .pad{padding:16px 20px 19px}
-#access nav{padding:4px;background:#081016;gap:3px;border:1px solid #ffffff15;border-radius:12px}
-#access nav button{flex:1;padding:0 4px}
-#access nav [aria-pressed=true]{background:#32412c;color:#d0ff40;box-shadow:inset 0 0 0 1px #bbec454f}
-#access h3{font-size:18px;margin:18px 0 6px}
-#access p,#access li{color:#c8d2d8;margin:7px 0 12px;font-size:14px}
-#access b{color:#fff}
-#access ol{padding-left:22px}
-#access li::marker{color:#d0ff40;font-weight:750}
-#access .note{font-size:13px;color:#adbdc6}
-#access a{text-decoration:none;justify-content:space-between;padding:11px 14px;min-height:24px;border:1px solid #485961;border-radius:9px;color:#f6f9fa;font-weight:650;line-height:1.4;margin:9px 0;background:#1c2a34}
-#access a.primary{background:#d0ff40;color:#0a151b;border-color:#d0ff40}
-#access a small{font:600 12px/1.4 system-ui;white-space:nowrap}
-#access .links{flex-wrap:wrap;border-top:1px solid #ffffff1f;margin-top:14px;padding-top:8px;gap:0 18px}
-#access .links a{background:none;color:#cbd9e1;border:0;padding:5px 0;margin:0;font-size:13px;min-height:32px}
-#access a:hover,#access button:hover{filter:brightness(1.14)}
-#access summary{cursor:pointer;padding:10px 0;color:#d0ff40;font-size:14px}
-#access .weixin{color:#ffd184;background:#30291e;border-radius:8px;padding:9px 12px;margin-top:0}
-@media(max-width:375px),(max-height:480px){#access header{padding:7px 13px}#access .pad{padding:10px 13px}#access h2{font-size:17px}#access h2 svg{width:38px;height:20px}#access h3{margin-top:12px}#access .links{gap:0 12px}}
+*{box-sizing:border-box}body{margin:0;padding:24px;min-height:100vh;min-height:100dvh;display:grid;place-items:center;background:#0c1418;color:#f7f9f7;font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif}main{max-width:450px}b{font-size:30px;font-style:italic;letter-spacing:-1px}em{color:#d7f34d}p{color:#c8d0cc}a{display:block;padding:12px 16px;border-radius:10px;color:#111908;text-align:center;font-weight:bold;text-decoration:none;background:#d7f34d}#old{margin-top:12px;color:#eff5f1;background:#203037}[hidden]{display:none!important}
 </style>
-</head>
-<body>
-<iframe title="MyCarting" src="/p1/mobile/" allow="accelerometer; gyroscope; fullscreen; autoplay"></iframe>
-<button id="getApp" type="button" hidden aria-haspopup="dialog">下载与安装</button>
-<dialog id="access" aria-labelledby="accessTitle">
- <header><h2 id="accessTitle"><svg aria-hidden="true" viewBox="0 0 77 36"><path fill="#d0ff40" d="M0 36 8 0 19 0 23 15 35 0 46 0 38 36 27 36 31 17 20 30 17 30 13 17 10 36Z"/><path fill="#fff" d="M77 0 75 10 60 10 57 12 54 24 56 26 71 26 69 36 48 36 42 30 47 7 56 0Z"/></svg>下载与安装</h2><button id="back" type="button" autofocus>返回游戏</button></header>
- <div class="pad">
-  <p class="weixin" hidden>微信内无法下载或添加到主屏幕时，点右上角「…」，选择在浏览器中打开。iPhone 请用 Safari。</p>
-  <nav aria-label="选择设备">
-   <button type="button" aria-controls="windows">Windows</button>
-   <button type="button" aria-controls="android">安卓</button>
-   <button type="button" aria-controls="ios">iPhone</button>
-  </nav>
-  <section id="windows">
-   <h3>Windows 10 / 11 · 64 位</h3>
-   <p>正式版 1.17.11 · 联机支持自适应双路，五条赛道均可使用。</p>
-   <a class="primary" href="https://43.139.142.172/downloads/MyCarting-1.17.11-Windows-x64.zip">下载 Windows 完整版<small>1423.4 MiB ↓</small></a>
-   <p class="note">首次安装请完整解压，打开 MyCarting 文件夹，运行 MyCarting.exe。</p>
-   <a href="https://43.139.142.172/downloads/MyCarting-1.17.11-Update-x64.zip">下载 Windows 升级包<small>1000.6 MiB ↓</small></a>
-   <p class="note">已有 1.14.2 至 1.17.6 请退出游戏，解压升级包并合并同名文件夹。较新版可在游戏内检查更新，下载后重启。</p>
-   <div class="links" aria-label="GitHub 备用下载"><a href="https://github.com/youknowwoshinailong-dot/MyCarting/releases/download/v1.17.11/MyCarting-1.17.11-Windows-x64.zip">GitHub 备用完整版 ↗</a><a href="https://github.com/youknowwoshinailong-dot/MyCarting/releases/download/v1.17.11/MyCarting-1.17.11-Update-x64.zip">GitHub 备用升级包 ↗</a></div>
-  </section>
-  <section id="android" hidden>
-   <h3>安卓正式版 1.17.13</h3>
-   <p>Android 8.0 及以上。联机不稳时自动启用备用线路。内置五条赛道，可离线单人练习。</p>
-   <a class="primary" href="https://43.139.142.172/downloads/MyCarting-Android-1.17.13.apk">下载安卓 APK<small>149.4 MiB ↓</small></a>
-   <p>下载后打开 APK，按系统提示安装。已有正式版请直接覆盖，不要先卸载。签名不符时请停止安装。</p>
-   <p><b>旧版升级</b>　建议点上方按钮从广州主站下载，直接覆盖安装，别卸载。1.16.1 至 1.17.11 也可从「赛道库」底部更新。装好后在主菜单右下角检查更新，支持增量下载和断点续传。</p>
-   <p class="note">网页存档不会自动转入安卓 App。要继续原来的记录，请用原浏览器和网址。</p>
-   <div class="links" aria-label="GitHub 备用下载"><a href="https://github.com/youknowwoshinailong-dot/MyCarting/releases/download/v1.17.13/MyCarting-Android-1.17.13.apk">GitHub 备用 APK ↗</a></div>
-  </section>
-  <section id="ios" hidden>
-   <h3>iPhone · 添加到主屏幕</h3>
-   <p>手机网页版 1.17.11，无需签名，暂无可直接安装的 IPA。现在就能点「返回游戏」继续玩。</p>
-   <ol>
-    <li>用 <b>Safari</b> 打开当前网址，点「分享」→「添加到主屏幕」。如有「作为网页 App 打开」选项，开启后点「添加」。</li>
-    <li>联网从主屏幕打开 MyCarting，进入<b>赛道库</b>，滑到底部，确认显示「已缓存到本机 · 可离线单人驾驶」。</li>
-    <li>在「在线下载」里逐个下载沙井、从化、成都 67 和天津极速星辰。旧版成都用户请重新下载 A 布局。下载后，到「本机赛道」点「切换」。如果看到「下载并切换」，可直接点它。首次离线前，请在主屏幕版确认所需赛道已下载。</li>
-   </ol>
-   <p class="note">浏览器和主屏幕版的记录可能分开保存。联机仍需联网。</p>
-  </section>
-  <details><summary>手机控制平板 · 网页 1.17.11 和安卓 1.17.13</summary>
-   <p>在平板上打开手机网页版或安卓 App，在主菜单或暂停时点「手机」。另一台手机连同一 Wi-Fi，扫码，或点下方「手机控制器」输入 12 位配对码。配对时需要联网，连接后优先直连。</p>
-  </details>
-  <details><summary>手机操作与重力转向</summary>
-   <p>横屏游玩。左手横滑转向，松手回正。右侧上滑给油，下滑刹车。</p>
-   <p>点「操控」→「操控手感」，选模式后点「保存」。重力＋点按模式下，倾斜手机转向，左手刹车，右手按住给油。双滑块模式下，左右分别控制刹车和油门，上滑加大、下滑减小。</p>
-   <p>iPhone 请按提示允许访问运动与方向。安卓需设备支持相应传感器。无法启用时请切回浮动转向。</p>
-  </details>
-  <div class="links">
-   <a href="https://119.29.250.108/mobile/">备用网页版↗</a>
-   <a href="https://youknowwoshinailong-dot.github.io/p1/controller/">手机控制器 ↗</a>
-   <a href="https://43.139.142.172/downloads/SHA256SUMS-1.17.13-159.txt?apk=3c561a7158c7">文件校验值 ↗</a>
-  </div>
-  <p class="note">备用网址使用独立存档。切换网址前，请留意当前游戏记录。</p>
- </div>
-</dialog>
+<main><b>My<em>Carting</em></b><h1>游戏入口已迁移</h1>
+<p id="tip">下载、更新和网页版都已迁到新网址，请收藏新入口。</p>
+<a href="https://43.139.142.172/" id="new">前往新入口</a>
+<a hidden href="/p1/mobile/" id="old">用原网址继续游戏</a></main>
 <script>
-if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(()=>{});
-(()=>{
- const shell=document.querySelector('iframe'),fallback=document.getElementById('getApp'),panel=document.getElementById('access');
- const nav=panel.querySelectorAll('nav button'),ua=navigator.userAgent;
- const os=/android/i.test(ua)?'android':/iphone|ipad|ipod/i.test(ua)||(/macintosh/i.test(ua)&&navigator.maxTouchPoints>1)?'ios':'windows';
- function select(id){
-  for(const btn of nav){
-   const name=btn.getAttribute('aria-controls');
-   btn.setAttribute('aria-pressed',String(id===name));
-   document.getElementById(name).hidden=name!==id;
-  }
- }
- for(const btn of nav)btn.onclick=()=>select(btn.getAttribute('aria-controls'));
- panel.querySelector('.weixin').hidden=!/MicroMessenger/i.test(ua);
- for(const link of panel.querySelectorAll('a')){link.target='_blank';link.rel='noopener noreferrer'}
- function open(){
-  select(os);
-  if(panel.showModal)panel.showModal();else panel.setAttribute('open','');
-  panel.scrollTop=0;
- }
- function close(){if(panel.close)panel.close();else panel.removeAttribute('open')}
- document.getElementById('back').onclick=close;
- panel.onclick=e=>{if(e.target===panel){const r=panel.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)close()}};
- fallback.onclick=open;
- let inner,unbind=()=>{},timer;
- function waitForGame(){timer??=setTimeout(()=>{fallback.hidden=false},8000)}
- waitForGame();
- function bind(){
-  unbind();unbind=()=>{};
-  let d;
-  try{d=inner?.contentDocument}catch{}
-  const menu=d?.getElementById('menu'),row=d?.getElementById('activityNav');
-  if(!menu||!row){if(!d||d.URL!=='about:blank')fallback.hidden=false;return}
-  const w=d.defaultView,body=d.body,button=d.createElement('button');
-  button.type='button';button.id='mcInstall';button.setAttribute('aria-haspopup','dialog');
-  button.innerHTML='<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>下载与安装';
-  button.style.cssText='position:absolute;display:none;align-items:center;justify-content:center;gap:5px;z-index:2;border:1px solid #d0ff4099;border-radius:7px;background:#112018f5;color:#d0ff40;cursor:pointer;white-space:nowrap;box-sizing:border-box;letter-spacing:0;font:650 clamp(12px,1.5vw,16px)/1.2 system-ui,sans-serif;padding:0 clamp(8px,1.1vw,16px);height:clamp(34px,9.5vh,48px);min-width:0;min-height:0;touch-action:manipulation;';
-  button.onclick=e=>{e.stopPropagation();open()};
-  menu.append(button);
-  function layout(){
-   if(button.style.display==='none')return;
-   const rect=el=>el.getBoundingClientRect(),m=rect(menu),r=rect(row);
-   const edge=Math.max(8,r.left-m.left);
-   button.style.right=edge+'px';
-   const x=m.right-edge-button.offsetWidth;
-   const end=Math.max(...[...row.children].map(el=>rect(el).right));
-   const ref=end+6<=x?r:rect(d.getElementById('gaOpen'));
-   button.style.top=Math.round(ref.top-m.top+(ref.height-button.offsetHeight)/2)+'px';
-  }
-  function update(){
-   const view=body.dataset.view;
-   if(view&&view!=='load'){clearTimeout(timer);timer=null;fallback.hidden=true}
-   else if(d.getElementById('retry')?.hidden===false||/失败|无法启动/.test(d.getElementById('loadText')?.textContent||''))fallback.hidden=false;
-   else waitForGame();
-   const show=view==='menu'&&!body.classList.contains('editing')&&!d.querySelector('dialog[open]');
-   button.style.display=show?'inline-flex':'none';
-   if(show)layout();
-   else if(panel.open&&view!=='load')close();
-  }
-  const mo=new MutationObserver(update);
-  mo.observe(body,{attributes:true,attributeFilter:['class','data-view']});
-  for(const e of d.querySelectorAll('dialog,#retry'))mo.observe(e,{attributes:true,attributeFilter:['open','hidden']});
-  const ro=window.ResizeObserver?new ResizeObserver(layout):null;
-  ro?.observe(row);ro?.observe(menu);w.addEventListener('resize',layout);
-  unbind=()=>{mo.disconnect();ro?.disconnect();w.removeEventListener('resize',layout);button.remove()};
-  update();
- }
- function attach(){
-  const next=shell.contentDocument?.querySelector('iframe');
-  if(next!==inner){inner?.removeEventListener('load',bind);inner=next;inner?.addEventListener('load',bind)}
-  bind();
- }
- shell.addEventListener('load',attach);
- if(shell.contentDocument?.querySelector('iframe'))attach();
+(async()=>{
+ const prior=document.getElementById('old'),dest=document.getElementById('new');
+ let keep=!navigator.onLine||navigator.standalone===true||matchMedia('(display-mode:standalone)').matches||new URL(location.href).searchParams.get('from')==='home';
+ const game=k=>/^(?:p1|mycarting|mc)[.:-]/i.test(k);
+ try{
+  for(let i=0;!keep&&i<localStorage.length;i++)keep=game(localStorage.key(i));
+  if(!keep&&globalThis.indexedDB?.databases)keep=(await indexedDB.databases()).some(d=>game(d.name));
+ }catch{keep=true}
+ if(!keep){location.replace(dest.href);return}
+ prior.hidden=false;
+ document.getElementById('tip').textContent='网页版存档按网址分开保存。使用原记录请保留这个浏览器，在原网址继续游戏。下载与更新请前往新入口。';
+ if(!navigator.onLine)location.replace(prior.href);
 })();
-</script>
-</body>
-</html>
+</script></html>
